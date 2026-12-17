@@ -1,0 +1,21 @@
+# ROS 1 / Catkin build artifacts
+**/build/
+**/devel/
+**/build_isolated/
+**/devel_isolated/
+**/install/
+**/log/
+
+# Python & PyTorch caches
+**/__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
+*.log

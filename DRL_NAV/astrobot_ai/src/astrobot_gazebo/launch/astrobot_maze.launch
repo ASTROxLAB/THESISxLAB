@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Arguments -->
+    <arg name="x" default="0"/>
+    <arg name="y" default="0"/>
+    <arg name="z" default="0"/>
+    <arg name="world" default="$(find astrobot_gazebo)/worlds/maze.world"/>
+    <arg name="paused" default="false"/>
+    <arg name="use_sim_time" default="true"/>
+    <arg name="gui" default="true"/>
+    <arg name="recording" default="false"/>
+    <arg name="debug" default="false"/>
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(arg world)"/>
+        <arg name="paused" value="$(arg paused)"/>
+        <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+        <arg name="gui" value="$(arg gui)"/>
+        <arg name="recording" value="$(arg recording)"/>
+        <arg name="debug" value="$(arg debug)"/>
+    </include>
+    <!-- Robot description file -->
+    <param name="robot_description" command="$(find xacro)/xacro '$(find astrobot_description)/urdf/astrobot.urdf.xacro'"/>
+    <node name="spawn_model" pkg="gazebo_ros" type="spawn_model" args="-urdf -param robot_description -model astrobot -x $(arg x) -y $(arg y) -z $(arg z)" output="screen"/>
+    <node name="fake_joint_calibration" pkg="rostopic" type="rostopic" args="pub /calibrated std_msgs/Bool true"/>
+</launch>

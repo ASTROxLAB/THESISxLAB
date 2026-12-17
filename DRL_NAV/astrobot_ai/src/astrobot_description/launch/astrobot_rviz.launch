@@ -1,0 +1,20 @@
+<launch>
+      <!--node pkg="tf" type="static_transform_publisher" name="base_to_laser"  args="0 0 0 0 0 0 1 base_link laser_link 100" /-->
+      <!--node pkg="tf" type="static_transform_publisher" name="base_to_map"  args="0 0 0 0 0 0 1 base_link map 100" /-->
+      <arg name="use_gui" default="true"/>
+      <arg name="rviz_config" value="navigation"/>
+
+      <param name="robot_description" command="$(find xacro)/xacro '$(find astrobot_description)/urdf/astrobot.urdf.xacro'"/>
+      <!--
+      <node name="joint_state_publisher" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"
+          if="$(arg use_gui)"/>
+   	<node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"
+          unless="$(arg use_gui)"/>
+      -->
+      <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+      <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+            <param name="publish_frequency" type="double" value="50.0" />
+      </node>
+
+      <node name="rviz" pkg="rviz" type="rviz" args="-d $(find astrobot_description)/rviz/$(arg rviz_config).rviz"/>
+</launch>

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="astrobot">
+
+  <xacro:macro name="mecanum_wheel_127" params="name parent *origin">
+   <joint name="${name}_joint" type="continuous">
+    <xacro:insert_block name="origin" />
+    <axis xyz="0 1 0" />
+    <joint_properties damping="10" friction="10" />
+      <parent link="${parent}" />
+      <child link="${name}_link" />
+    </joint>
+
+   <link name="${name}_link" type="wheel">
+    <inertial>
+      <mass value="1" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia  ixx="0.01" ixy="0.0" ixz="0.0"
+                  iyy="0.01" iyz="0.0" 
+                  izz="0.01" />
+    </inertial>
+
+    <visual>
+     <origin xyz="0 0 0" rpy="0 0 0"/>
+     <geometry>
+        <mesh filename="package://astrobot_description/urdf/meshes/mecanum_wheel.dae" scale="0.0005 0.0005 0.0005"/>
+     </geometry>
+    </visual>
+
+    <collision>
+     <origin xyz="0 0 0" rpy="0 0 0" />
+     <geometry>
+	<mesh filename="package://astrobot_description/urdf/meshes/mecanum_wheel.dae" scale="0.0005 0.0005 0.0005"/>
+        <!--<cylinder radius="0.0635" length="0.04"/>-->
+        <!--<sphere radius="0.0635" />-->
+     </geometry>
+    </collision>
+   </link>
+   
+<gazebo reference="${name}_link">
+      <!--<kp> 10000 </kp> 
+      <fdir1>0 1 0</fdir1> 
+      <slip1> 0.1 </slip1> -->
+      <mu1>0.045</mu1>
+      <mu2>0.045</mu2>
+</gazebo>
+  </xacro:macro>
+  
+</robot>
