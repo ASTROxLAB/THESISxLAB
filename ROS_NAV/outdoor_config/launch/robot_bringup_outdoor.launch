@@ -14,7 +14,7 @@
 		    <param name="port" value="/dev/ttyACM0"/>
 		    <param name="baud" value="57600"/>
     </node>
-    <node name="robot_controller" pkg="astrobot_toxic" type="robot_controller"/>
+    <node name="astrobot_controller" pkg="astrobot_controller" type="astrobot_controller"/>
     <!-- Include_LidarSensor_launch_file -->
 	<include file="$(find rplidar_ros)/launch/rplidar_s1.launch" />
 </launch>

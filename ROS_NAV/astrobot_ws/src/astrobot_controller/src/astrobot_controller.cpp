@@ -7,13 +7,13 @@
 /*----------- Parameter ------------------*/
 /*------------ robot dimension -----------*/
 double encoder_wheel = 0.03;
-double wheel_base = 0.45;
+double wheel_base_lr = 0.45;
+double wheel_base_fb = 0.45;
 double two_pi = 6.28319;
 /*------------ robot speed ---------------*/
 double left_motor_speed = 0;
 double right_motor_speed = 0;
 double speed_theta = 0;
-double robot_vel_x, robot_vel_y, robot_vel_z = 0;
 /*------------ robot odometry ------------*/
 double x_pos, y_pos, theta = 0;
 /*------------ new variable --------------*/
@@ -28,20 +28,21 @@ char odom[] = "odom";
 /*----------- class initial --------------*/
 
 /*----------- recieve motor speed -------*/
-void speed_vector(const geometry_msgs::Vector3Stamped &vector_speed)
+void motor_msg(const geometry_msgs::Vector3Stamped &motor_speed)
 {
-    left_motor_speed = vector_speed.vector.x;
-    right_motor_speed = vector_speed.vector.y;
-    gZ = vector_speed.vector.z;
+    left_motor_speed = motor_speed.vector.x;
+    right_motor_speed = motor_speed.vector.y;
+    gZ = motor_speed.vector.z;
 }
+
 int main(int argc, char **argv)
 {
   
     /*---------- controller node --------*/
     ros::init(argc, argv, "astrobot_controller");
     ros::NodeHandle astrobot;
-    ros::Publisher odom_pub = astrobot.advertise<nav_msgs::Odometry>("odom", 100);
-    ros::Subscriber vector_speed = astrobot.subscribe("vector_speed", 50, speed_vector);
+    ros::Publisher odom_pub = astrobot.advertise<nav_msgs::Odometry>("odom", 50);
+    ros::Subscriber motor_speed = astrobot.subscribe("motor_speed", 50, motor_msg);
     tf::TransformBroadcaster odom_broadcaster;
     ros::Time current_time, last_time;
     current_time = ros::Time::now();
@@ -54,10 +55,10 @@ int main(int argc, char **argv)
         double dt = (current_time - last_time).toSec();
 
         dxy = ((left_motor_speed + right_motor_speed) * dt) / 2;
-        dth = ((right_motor_speed - left_motor_speed) * dt) / wheel_base;
+        dth = ((right_motor_speed - left_motor_speed) * dt) / wheel_base_fb;
 
         vx = (dt == 0) ? 0 : (left_motor_speed + right_motor_speed) / 2;
-        vth = (dt == 0) ? 0 : (right_motor_speed - left_motor_speed) / wheel_base;
+        vth = (dt == 0) ? 0 : (right_motor_speed - left_motor_speed) / (wheel_base_fb + wheel_base_lr);
 
         /*----------- odometry calculation --------*/
         dx = cos(dth) * dxy;

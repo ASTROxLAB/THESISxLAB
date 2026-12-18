@@ -1,6 +1,6 @@
 # Resource File and ROS env
 # Run Bringup file for connecting full system
-	roslaunch astrobot_toxic robot_bringup.launch
+	roslaunch astrobot_bringup robot_bringup.launch
 # Run Slam gmapping for create map
 	roslaunch astrobot_slam astrobot_slam.launch
 # Save map 
